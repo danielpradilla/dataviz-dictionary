@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataviz Dictionary</title>
+  <meta name="description" content="A public chart dictionary: the question each chart answers, when to use it, how it encodes data, and the exact dataset behind every original illustration.">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell">
+      <a class="site-brand" href="https://www.danielpradilla.info/">Daniel Pradilla</a>
+      <nav class="site-nav" aria-label="Project">
+        <a href="./" aria-current="page">Dictionary</a>
+        <a href="./style-guide.html">Style guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <div class="page-intro">
+      <h1>Dataviz Dictionary</h1>
+      <p>Chart forms organised by the question they answer. Each entry shows when to use it, when to avoid it, how it encodes data, and the exact dataset behind the illustration.</p>
+    </div>
+
+    <div class="reader">
+      <aside class="chart-index" aria-label="Chart index">
+        <details class="index-panel" open>
+          <summary>Browse charts</summary>
+          <form class="search" role="search">
+            <label for="chart-search">Search by question, chart, or alias</label>
+            <input id="chart-search" name="q" type="search" placeholder="e.g. trend or histogram" autocomplete="off" spellcheck="false">
+          </form>
+          <p class="index-count" id="chart-count" aria-live="polite"></p>
+          <nav id="chart-index" aria-label="Charts by question"></nav>
+          <p class="index-empty" id="chart-empty" hidden></p>
+        </details>
+      </aside>
+
+      <article class="chart-detail" id="chart-detail">
+        <div class="empty-state">
+          <h2 id="detail-title" tabindex="-1">Choose a chart</h2>
+          <p>Browse the index or search by the question you need to answer.</p>
+          <noscript>
+            <p>The index is generated with JavaScript. Enable it, or read the catalog directly in the public repository.</p>
+          </noscript>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><span>Dataviz Dictionary by <a href="https://www.danielpradilla.info/">Daniel Pradilla</a></span><a href="https://github.com/danielpradilla/dataviz-dictionary">Source on GitHub</a></div></footer>
+
+  <script type="module" src="./dictionary.mjs"></script>
+</body>
+</html>

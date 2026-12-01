@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniel Pradilla’s data visualization style guide: chart titles, source notes, color palettes, scales and accessible labels.">
+  <title>Dataviz style guide · Dataviz Dictionary</title>
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="site-brand" href="https://www.danielpradilla.info/">Daniel Pradilla</a>
+      <nav class="site-nav" aria-label="Project">
+        <a href="./">Dictionary</a>
+        <a href="./style-guide.html" aria-current="page">Style guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="page-intro">
+      <h1>Dataviz style guide</h1>
+      <p>How to title, label and color charts so readers can understand them without the surrounding report.</p>
+    </div>
+    <div class="guide-layout">
+      <aside class="guide-nav">
+        <nav aria-label="Style guide contents">
+          <a href="#anatomy">Chart anatomy</a>
+          <a href="#type">Typography</a>
+          <a href="#color">Color</a>
+          <a href="#scales">Scales and comparisons</a>
+          <a href="#accessibility">Accessibility</a>
+          <a href="#references">References</a>
+        </nav>
+      </aside>
+      <div class="guide-content">
+        <section class="guide-section" id="anatomy" aria-labelledby="anatomy-title">
+          <h2 id="anatomy-title">Chart anatomy</h2>
+          <p>Title the chart for what it measures. Put the unit, population and period in the subtitle if they do not fit in the title. Keep source and method below the plot.</p>
+          <figure class="specimen style-example">
+            <figcaption>
+              <div class="figure-title">Late deliveries by depot</div>
+              <div class="figure-subtitle">Share of completed deliveries that arrived late, three depots, April 2026</div>
+            </figcaption>
+            <svg class="plot" viewBox="0 0 292 158" role="img" aria-labelledby="demo-title demo-description">
+              <title id="demo-title">Late-delivery rates by depot</title>
+              <desc id="demo-description">North: 18 percent. East: 12 percent. West: 8 percent. A dashed reference line marks the 10 percent target.</desc>
+              <path class="grid" d="M156 24V123 M238 24V123"></path>
+              <path class="axis" d="M74 24V123H238"></path>
+              <g class="tick" text-anchor="end">
+                <text x="64" y="46">North</text><text x="64" y="77">East</text><text x="64" y="108">West</text>
+              </g>
+              <rect x="74" y="33" width="147.6" height="18" fill="var(--chart-1)"></rect>
+              <rect x="74" y="64" width="98.4" height="18" fill="var(--chart-muted)"></rect>
+              <rect x="74" y="95" width="65.6" height="18" fill="var(--chart-muted)"></rect>
+              <path d="M156 19V123" stroke="var(--chart-ink)" stroke-dasharray="3 3" fill="none"></path>
+              <g class="mark-label">
+                <text x="229" y="46">18%</text><text x="179" y="77">12%</text><text x="132" y="108" text-anchor="end">8%</text>
+                <text x="156" y="14" text-anchor="middle">10% target</text>
+              </g>
+              <g class="tick" text-anchor="middle"><text x="74" y="143">0%</text><text x="238" y="143">20%</text></g>
+            </svg>
+            <div class="figure-notes"><p>Source: synthetic depot records. One row per completed delivery.</p><p>Late means after the promised delivery window. Rates are 18/100, 18/150 and 8/100 for North, East and West. Canceled orders are excluded.</p></div>
+          </figure>
+          <table class="rule-table">
+            <thead><tr><th scope="col">Element</th><th scope="col">What goes there</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Title</th><td>Use the actual metric and comparison: “Late deliveries by depot,” not “Delivery performance.” Lead with a takeaway only when the data supports it.</td></tr>
+              <tr><th scope="row">Subtitle</th><td>Spell out the unit, population, geography and period where needed. Say “share of completed deliveries” when completed deliveries are the denominator.</td></tr>
+              <tr><th scope="row">Annotation</th><td>Name a relevant point, threshold or break in the data. Put the note beside its subject and use a connector only if placement leaves the reference ambiguous.</td></tr>
+              <tr><th scope="row">Source and notes</th><td>Name and link the dataset or publisher. Record the grain, filters, exclusions, denominator, aggregation, and time zone when they change interpretation. Put a caveat beside the data if the reader needs it immediately.</td></tr>
+              <tr><th scope="row">Dates</th><td>Distinguish the period measured from the source snapshot date. For a dated export, record when it was actually generated, with a time zone. Fixed teaching examples do not need a fabricated timestamp.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="guide-section" id="type" aria-labelledby="type-title">
+          <h2 id="type-title">Typography</h2>
+          <p>Use the site’s system sans stack. Set titles in sentence case, place units beside their scale, and align numbers with tabular figures. Write percentages consistently and reserve “percentage points” for the difference between two percentages.</p>
+          <table class="rule-table">
+            <thead><tr><th scope="col">Role</th><th scope="col">Specimen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Title</th><td class="figure-title">Late deliveries by depot</td></tr>
+              <tr><th scope="row">Subtitle</th><td class="figure-subtitle">Share of completed deliveries, April 2026</td></tr>
+              <tr><th scope="row">Direct label</th><td class="mark-label">North · 18%</td></tr>
+              <tr><th scope="row">Source note</th><td class="figure-notes">Source: synthetic depot records.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="guide-section" id="color" aria-labelledby="color-title">
+          <h2 id="color-title">Color</h2>
+          <p>Use house blue for a single series, quiet gray for context and ink for text. Pick a palette by what color encodes. The same tokens drive the swatches and charts.</p>
+          <h3>Categorical</h3>
+          <p>Distinct hues identify unordered series. Keep the same hue for the same series across figures. Use labels, marker shapes or line styles when series need to be told apart.</p>
+          <ul class="swatches" aria-label="Categorical colors">
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-1)"></span>Default <code>--chart-1</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-2)"></span>Series 2 <code>--chart-2</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-3)"></span>Series 3 <code>--chart-3</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-4)"></span>Series 4 <code>--chart-4</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-5)"></span>Series 5 <code>--chart-5</code></li>
+          </ul>
+          <h3>Sequential</h3>
+          <p>Use a light-to-dark ramp for ordered magnitude. Label its range and bin boundaries. Mark missing values separately from the lightest bin.</p>
+          <ul class="swatches" aria-label="Sequential colors from low to high">
+            <li class="swatch"><span class="swatch-color" style="background:var(--seq-1)"></span>Low <code>--seq-1</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--seq-2)"></span>Low-mid <code>--seq-2</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--seq-3)"></span>Middle <code>--seq-3</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--seq-4)"></span>Mid-high <code>--seq-4</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--seq-5)"></span>High <code>--seq-5</code></li>
+          </ul>
+          <h3>Diverging</h3>
+          <p>Use two hues around a named reference such as zero or a target. Give equal deviations the same bin widths on either side. Below target does not always mean worse.</p>
+          <ul class="swatches" aria-label="Diverging colors centered on a reference">
+            <li class="swatch"><span class="swatch-color" style="background:var(--div-1)"></span>Far below <code>--div-1</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--div-2)"></span>Below <code>--div-2</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--div-3)"></span>Reference <code>--div-3</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--div-4)"></span>Above <code>--div-4</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--div-5)"></span>Far above <code>--div-5</code></li>
+          </ul>
+          <h3>Context and direction</h3>
+          <p>Mute comparison series only when the foreground series needs emphasis. Use signed labels or a zero line to distinguish positive and negative values. Save interface alert colors for interface states.</p>
+          <ul class="swatches" aria-label="Context and direction colors">
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-muted)"></span>Context <code>--chart-muted</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-negative)"></span>Negative <code>--chart-negative</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:var(--chart-positive)"></span>Positive <code>--chart-positive</code></li>
+          </ul>
+        </section>
+        <section class="guide-section" id="scales" aria-labelledby="scales-title">
+          <h2 id="scales-title">Scales and comparisons</h2>
+          <ul>
+            <li>Start bars at zero. If the differences are small and a zero baseline hides them, use position in a dot plot or plot the deviations from a named baseline.</li>
+            <li>Use horizontal bars for long category labels. Keep time and other naturally ordered categories in their meaningful order.</li>
+            <li>Keep scales consistent across panels intended for comparison. Mark missing intervals in a time series rather than treating them as zero or drawing a continuous line through them.</li>
+            <li>Use rates for comparisons across different populations when the question calls for them. Show the denominator; a large rate calculated from a small base can be unstable.</li>
+            <li>Before plotting, verify what a row represents, what was counted and which units were used. A report of an event and the event itself are different measures.</li>
+          </ul>
+        </section>
+        <section class="guide-section" id="accessibility" aria-labelledby="accessibility-title">
+          <h2 id="accessibility-title">Accessibility</h2>
+          <ul>
+            <li>Put labels near the marks when they fit. Keep essential values available without hover and offer the data as a table when exact lookup matters.</li>
+            <li>Describe the chart’s main comparison and any important exception in text. Keep the description short and give the data table its own label.</li>
+            <li>Check text and meaningful marks for contrast on the actual background. Check the figure in grayscale and at phone width. If a distinction vanishes, add position, shape, pattern or a direct label.</li>
+            <li>Keep interactions keyboard reachable and preserve reading order. Give narrowed views their own label placement rather than shrinking dense desktop text.</li>
+          </ul>
+        </section>
+        <section class="guide-section" id="references" aria-labelledby="references-title">
+          <h2 id="references-title">References</h2>
+          <p>The <a href="https://data.europa.eu/apps/data-visualisation-guide/">data.europa.eu Data Visualisation Guide</a> has further reading on <a href="https://data.europa.eu/apps/data-visualisation-guide/text-annotations-anatomy">annotations</a>, <a href="https://data.europa.eu/apps/data-visualisation-guide/colour-for-numerical-data-colour-scales">color scales</a>, <a href="https://data.europa.eu/apps/data-visualisation-guide/consulting-metadata">metadata</a> and <a href="https://data.europa.eu/apps/data-visualisation-guide/web-accessibility">web accessibility</a>. See the <a href="https://github.com/danielpradilla/dataviz-dictionary/blob/main/REFERENCES.md">research notes</a> for what this project adopted and why.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell"><span>Dataviz Dictionary by <a href="https://www.danielpradilla.info/">Daniel Pradilla</a></span><a href="https://github.com/danielpradilla/dataviz-dictionary">Source on GitHub</a></div></footer>
+  <script>
+    for (const swatch of document.querySelectorAll('.swatch')) {
+      const color = getComputedStyle(swatch.firstElementChild).backgroundColor;
+      const rgb = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+      if (rgb) swatch.querySelector('code').append(' · #' + rgb.slice(1).map(value => Number(value).toString(16).padStart(2, '0')).join(''));
+    }
+  </script>
+</body>
+</html>
