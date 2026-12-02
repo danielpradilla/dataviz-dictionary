@@ -1,4 +1,4 @@
-/* Dataviz Dictionary layout and components. Colours come from theme.css only.
+/* Dataviz Dictionary layout and components. Colors come from theme.css only.
    Breakpoints: 600px site bar (house GUIDE), 56rem phone/desktop reader split (same query as dictionary.mjs),
    1280px wide article. */
 
@@ -137,6 +137,11 @@
   line-height: 1.05;
 }
 
+.dp-project-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .dp-project-header p {
   margin: 4px 0 0;
   color: var(--secondary);
@@ -203,161 +208,91 @@
   border-color: var(--ink-soft);
 }
 
-/* Landing: one real chart per question group, drawn from the entry's own dataset */
-.landing-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
-  padding-bottom: var(--space-5);
+/* Visual index: one ruled band per group, tiles in catalog order */
+.chart-groups-head {
+  padding-block: var(--space-5) var(--space-2);
+  border-top: 1px solid var(--ink);
 }
 
-.landing-bar p {
-  max-width: 58ch;
-  margin: 0;
+.chart-groups-head p {
+  max-width: var(--measure);
+  color: var(--secondary);
 }
 
-.landing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-/* Tiles share 1px hairlines (the grid gap shows the rule colour); ink rule on top */
-.question-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-  border-top-color: var(--ink);
-}
-
-@media (width >= 36rem) {
-  .question-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.group {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--space-4);
 }
 
 @media (width >= 60rem) {
-  .question-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .group {
+    display: grid;
+    grid-template-columns: clamp(12rem, 18vw, 15rem) minmax(0, 1fr);
+    column-gap: var(--space-6);
   }
 }
 
-.question-grid > li {
-  display: flex;
+.group-head h3 {
+  margin: 0;
+  font-size: 1.3rem;
 }
 
-.question {
-  --surface: var(--page);
-  flex: 1;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas: "group" "glyph" "text" "chart";
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  color: var(--ink);
-  background: var(--surface);
-  text-decoration: none;
-  transition: background-color 160ms var(--ease-out);
-}
-
-.question:hover {
-  --surface: var(--paper-soft);
-  color: var(--ink);
-}
-
-.question:focus-visible {
-  outline-offset: -2px;
-}
-
-.question-group {
-  grid-area: group;
+.group-head p {
+  margin: var(--space-1) 0 var(--space-4);
   color: var(--secondary);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
-.question .glyph {
-  grid-area: glyph;
-  max-width: 16rem;
-  margin-block: var(--space-4) var(--space-5);
-  aspect-ratio: 160 / 100;
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(9rem, 22vw, 13rem)), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.question-text {
-  grid-area: text;
-  font-size: 1.15rem;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.question-chart {
-  grid-area: chart;
-  margin-top: var(--space-3);
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-decoration-color: var(--gray-blue);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.question:hover .question-chart {
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   color: var(--ink);
-  text-decoration-color: currentColor;
+  text-decoration: none;
 }
 
-/* Glyph marks: rules stay 1px and lines 2.5px at any tile width */
-.glyph path {
+/* overflow: hidden lets the 4:3 box win over the SVG's own height, so every tile is the same size */
+.thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+/* Thumbnails show the form only; the page says so and each entry carries the labels */
+.thumb .plot {
+  height: 100%;
+}
+
+.thumb .plot text {
+  display: none;
+}
+
+.thumb .plot * {
   vector-effect: non-scaling-stroke;
 }
 
-.glyph-line {
-  fill: none;
-  stroke: var(--chart-1);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tile-name {
+  padding-inline: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3;
 }
 
-.glyph-cells rect {
-  stroke: var(--surface);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Phone: glyph beside the question so all six fit in a short scroll */
-@media (width < 36rem) {
-  .question {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      "glyph group"
-      "glyph text"
-      "glyph chart";
-    column-gap: var(--space-4);
-    padding: var(--space-4);
-  }
-
-  .question .glyph {
-    align-self: start;
-    margin: 2px 0 0;
-  }
-
-  .question-text {
-    margin-top: var(--space-1);
-    font-size: 1rem;
-  }
-
-  .question-chart {
-    margin-top: var(--space-2);
-  }
+.tile:hover .tile-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* Reader: index on the left, article on the right. Ink rule above the working strip. */
@@ -395,7 +330,7 @@
   padding-top: var(--space-4);
 }
 
-.index-group h2 {
+.index-group h3 {
   margin: 0;
   color: var(--ink);
   font-size: 0.7rem;
@@ -584,13 +519,12 @@
   margin: var(--space-3) 0 0;
 }
 
-/* Specimen: the framed chart plate at the centre of each entry */
+/* Specimen: the framed chart plate at the center of each entry */
 .specimen {
   max-width: 40rem;
   margin: 0 0 var(--space-6);
   padding: clamp(var(--space-4), 2.5vw, var(--space-5));
   background: var(--page);
-  border: 1px solid var(--rule);
 }
 
 .specimen figcaption {
@@ -724,40 +658,15 @@
   white-space: nowrap;
 }
 
-/* Related charts: a ruled list */
+/* Related charts: the same thumbnail tiles as the home page */
 .related {
   margin-bottom: var(--space-5);
 }
 
 .related h3 {
-  margin-bottom: 0;
+  margin-bottom: var(--space-4);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--ink);
-}
-
-.related ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.related li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
-  padding-block: var(--space-2);
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.related a {
-  color: var(--ink);
-}
-
-.related-category {
-  color: var(--secondary);
-  font-size: 0.8rem;
 }
 
 .entry-source {

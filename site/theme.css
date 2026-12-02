@@ -1,5 +1,5 @@
 /* Dataviz Dictionary theme: tokens and base elements.
-   This is the only place where colours are defined. site.css and chart SVG refer to these variables. */
+   This is the only place where colors are defined. site.css and chart SVG refer to these variables. */
 
 :root {
   color-scheme: light;

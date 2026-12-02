@@ -1,5 +1,6 @@
 import { categories, entries } from './catalog.mjs';
 import { draw } from './charts.mjs';
+import { tileMarkup, alignNames } from './tiles.mjs';
 
 const entryById = new Map(entries.map((entry) => [entry.id, entry]));
 const categoryById = new Map(categories.map((category) => [category.id, category]));
@@ -72,17 +73,11 @@ function relatedMarkup(entry) {
   const related = relatedEntries(entry);
   if (!related.length) return '';
 
-  const items = related
-    .map((item) => {
-      const category = categoryById.get(item.category);
-      const label = category ? ` <span class="related-category">${esc(category.label)}</span>` : '';
-      return `<li><a href="${chartHref(item.id)}">${esc(item.name)}</a>${label}</li>`;
-    })
-    .join('');
+  const items = related.map((item) => tileMarkup(item, chartHref(item.id))).join('');
 
   return `<nav class="related" aria-label="Related charts">
     <h3>Related charts</h3>
-    <ul>${items}</ul>
+    <ul class="tiles">${items}</ul>
   </nav>`;
 }
 
@@ -118,13 +113,13 @@ function entryMarkup(entry) {
     ${datasetMarkup(entry)}
     ${relatedMarkup(entry)}
     <footer class="entry-source">
-      <p>Original illustration drawn from the exact dataset above. Part of the <a href="./style-guide.html">dataviz style guide</a>.</p>
+      <p>Drawn from the dataset above, following the <a href="./style-guide.html">style guide</a>.</p>
     </footer>`;
 }
 
 const emptyMarkup = `<div class="empty-state">
     <h2 id="detail-title" tabindex="-1">Choose a chart</h2>
-    <p>Browse the index or search by the question you need to answer.</p>
+    <p>Browse the <a href="./">index</a> or search by the question you need to answer.</p>
   </div>`;
 
 function init() {
@@ -147,7 +142,7 @@ function init() {
     group.className = 'index-group';
     group.dataset.category = category.id;
 
-    const heading = document.createElement('h2');
+    const heading = document.createElement('h3');
     heading.textContent = category.label;
 
     const question = document.createElement('p');
@@ -210,10 +205,11 @@ function init() {
 
     if (entry) {
       detail.innerHTML = entryMarkup(entry);
+      alignNames(detail);
       document.title = `${entry.name} · Dataviz Dictionary`;
     } else {
       detail.innerHTML = emptyMarkup;
-      document.title = 'Dataviz Dictionary';
+      document.title = 'All charts · Dataviz Dictionary';
     }
 
     setCurrent(entry?.id ?? null);
@@ -228,7 +224,7 @@ function init() {
     if (hash.startsWith('#chart-')) show(hash.slice(7), { focus });
     else if (!hash || initial) {
       show(entries[0].id, { focus });
-      document.title = 'Dataviz Dictionary';
+      document.title = 'All charts · Dataviz Dictionary';
     }
   }
 
@@ -245,6 +241,7 @@ function init() {
   });
 
   window.addEventListener('hashchange', () => route());
+  new ResizeObserver(() => alignNames(detail)).observe(detail);
   narrow.addEventListener('change', () => { indexPanel.open = !narrow.matches; });
   indexPanel.open = !narrow.matches;
   indexNav.addEventListener('click', (event) => {

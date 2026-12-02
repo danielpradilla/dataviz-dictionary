@@ -1,3 +1,6 @@
+import { draw as drawHierarchy } from "./charts-hierarchy.mjs";
+import { draw as drawTime } from "./charts-time.mjs";
+
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ESCAPES[character]);
 const q = (value) => Math.round(value * 10) / 10;
@@ -31,7 +34,7 @@ const line = (className, x1, y1, x2, y2) =>
 const path = (className, d) => `<path class="${className}" d="${d}"/>`;
 
 const svg = (entry, width, height, body) =>
-  `<svg class="plot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(entry.title)}. ${esc(entry.subtitle)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  `<svg class="plot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(entry.name)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
 const chart1 = "var(--chart-1)";
 const chartInk = "var(--chart-ink)";
@@ -838,6 +841,16 @@ function drawSmallMultiples(entry) {
   return svg(entry, width, height, body);
 }
 
+const hierarchyIds = new Set([
+  "treemap-holdings",
+  "sunburst-holdings",
+  "marimekko-format-branch",
+  "sankey-transfers",
+  "upset-services"
+]);
+
+const timeIds = new Set(["bump-rank", "horizon-branches", "ridgeline-hours", "bullet-target"]);
+
 export function draw(entry) {
   switch (entry.id) {
     case "bar-horizontal":
@@ -873,6 +886,8 @@ export function draw(entry) {
     case "small-multiples-branch":
       return drawSmallMultiples(entry);
     default:
+      if (hierarchyIds.has(entry.id)) return drawHierarchy(entry);
+      if (timeIds.has(entry.id)) return drawTime(entry);
       return `<p>No illustration for ${esc(entry.id)}.</p>`;
   }
 }

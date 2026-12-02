@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Daniel Pradilla’s data visualization style guide: chart titles, source notes, color palettes, scales and accessible labels.">
-  <title>Dataviz style guide · Dataviz Dictionary</title>
+  <title>Style guide · Dataviz Dictionary</title>
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./site.css">
 </head>
@@ -15,7 +15,7 @@
     <a class="dp-navbar-brand" href="/projects/">Daniel Pradilla</a>
     <nav class="dp-navbar-links" aria-label="Site and project navigation">
       <a href="./">Overview</a>
-      <a href="./dictionary.html">Dictionary</a>
+      <a href="./dictionary.html">All charts</a>
       <a href="./style-guide.html" aria-current="page">Style guide</a>
       <a href="/blog/">Blog</a>
       <a href="https://github.com/danielpradilla/dataviz-dictionary">GitHub</a>
@@ -24,7 +24,7 @@
       <summary aria-label="Menu">&#9776;</summary>
       <nav aria-label="Site and project navigation menu">
         <a href="./">Overview</a>
-        <a href="./dictionary.html">Dictionary</a>
+        <a href="./dictionary.html">All charts</a>
         <a href="./style-guide.html" aria-current="page">Style guide</a>
         <a href="/blog/">Blog</a>
         <a href="https://github.com/danielpradilla/dataviz-dictionary">GitHub</a>
@@ -33,7 +33,7 @@
   </header>
 
   <div class="dp-project-header shell">
-    <h1>Dataviz style guide</h1>
+    <h1><a href="./">Dataviz Dictionary</a></h1>
     <p>How to title, label and color charts that read without the surrounding report.</p>
   </div>
 
@@ -52,14 +52,14 @@
       <div class="guide-content">
         <section class="guide-section" id="anatomy" aria-labelledby="anatomy-title">
           <h2 id="anatomy-title">Chart anatomy</h2>
-          <p>Title the chart for what it measures. Put the unit, population and period in the subtitle if they do not fit in the title. Keep source and method below the plot.</p>
+          <p>Title the chart for what it measures: the metric, the dimension it is broken down by and the period. Put the unit, population and any qualifier in the subtitle. Keep source and method below the plot.</p>
           <figure class="specimen style-example">
             <figcaption>
-              <div class="figure-title">Late deliveries by depot</div>
-              <div class="figure-subtitle">Share of completed deliveries that arrived late, three depots, April 2026</div>
+              <div class="figure-title">Late-delivery rate by depot, April 2026</div>
+              <div class="figure-subtitle">Share of completed deliveries that arrived late · three depots</div>
             </figcaption>
             <svg class="plot" viewBox="0 0 292 158" role="img" aria-labelledby="demo-title demo-description">
-              <title id="demo-title">Late-delivery rates by depot</title>
+              <title id="demo-title">Late-delivery rate by depot, April 2026</title>
               <desc id="demo-description">North: 18 percent. East: 12 percent. West: 8 percent. A dashed reference line marks the 10 percent target.</desc>
               <path class="grid" d="M156 24V123 M238 24V123"></path>
               <path class="axis" d="M74 24V123H238"></path>
@@ -76,29 +76,29 @@
               </g>
               <g class="tick" text-anchor="middle"><text x="74" y="143">0%</text><text x="238" y="143">20%</text></g>
             </svg>
-            <div class="figure-notes"><p>Source: synthetic depot records. One row per completed delivery.</p><p>Late means after the promised delivery window. Rates are 18/100, 18/150 and 8/100 for North, East and West. Canceled orders are excluded.</p></div>
+            <div class="figure-notes"><p>Source: synthetic teaching data. One row per completed delivery.</p><p>Late means after the promised delivery window. Rates are 18/100, 18/150 and 8/100 for North, East and West. Canceled orders are excluded.</p></div>
           </figure>
           <table class="rule-table">
             <thead><tr><th scope="col">Element</th><th scope="col">What goes there</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Title</th><td>Use the actual metric and comparison: “Late deliveries by depot,” not “Delivery performance.” Lead with a takeaway only when the data supports it.</td></tr>
-              <tr><th scope="row">Subtitle</th><td>Spell out the unit, population, geography and period where needed. Say “share of completed deliveries” when completed deliveries are the denominator.</td></tr>
+              <tr><th scope="row">Title</th><td>Follow <i>{Metric} by {dimension}, {period}</i>: “Late-delivery rate by depot, April 2026” rather than “Delivery performance.” No comma before “by.” Write ranges as 2019–2024, comparisons as 2019 vs. 2024 and change as 2023 to 2024. Lead with a takeaway only when the data supports it.</td></tr>
+              <tr><th scope="row">Subtitle</th><td>Follow <i>Unit · population · qualifier</i>: “Share of completed deliveries that arrived late · three depots.” Say “share of completed deliveries” when completed deliveries are the denominator.</td></tr>
               <tr><th scope="row">Annotation</th><td>Name a relevant point, threshold or break in the data. Put the note beside its subject and use a connector only if placement leaves the reference ambiguous.</td></tr>
-              <tr><th scope="row">Source and notes</th><td>Name and link the dataset or publisher. Record the grain, filters, exclusions, denominator, aggregation, and time zone when they change interpretation. Put a caveat beside the data if the reader needs it immediately.</td></tr>
+              <tr><th scope="row">Source and notes</th><td>Start with the source: name and link the dataset or publisher, or say “Source: synthetic teaching data.” Record the grain, filters, exclusions, denominator, aggregation and time zone when they change interpretation. Put a caveat beside the data if the reader needs it immediately.</td></tr>
               <tr><th scope="row">Dates</th><td>Distinguish the period measured from the source snapshot date. For a dated export, record when it was actually generated, with a time zone. Fixed teaching examples do not need a fabricated timestamp.</td></tr>
             </tbody>
           </table>
         </section>
         <section class="guide-section" id="type" aria-labelledby="type-title">
           <h2 id="type-title">Typography</h2>
-          <p>Use the site’s system sans stack. Set titles in sentence case, place units beside their scale, and align numbers with tabular figures. Write percentages consistently and reserve “percentage points” for the difference between two percentages.</p>
+          <p>Use the site’s system sans stack. Set titles in sentence case, place units beside their scale and align numbers with tabular figures. Write percentages consistently and reserve “percentage points” for the difference between two percentages.</p>
           <table class="rule-table">
             <thead><tr><th scope="col">Role</th><th scope="col">Specimen</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Title</th><td class="figure-title">Late deliveries by depot</td></tr>
-              <tr><th scope="row">Subtitle</th><td class="figure-subtitle">Share of completed deliveries, April 2026</td></tr>
+              <tr><th scope="row">Title</th><td class="figure-title">Late-delivery rate by depot, April 2026</td></tr>
+              <tr><th scope="row">Subtitle</th><td class="figure-subtitle">Share of completed deliveries that arrived late · three depots</td></tr>
               <tr><th scope="row">Direct label</th><td class="mark-label">North · 18%</td></tr>
-              <tr><th scope="row">Source note</th><td class="figure-notes">Source: synthetic depot records.</td></tr>
+              <tr><th scope="row">Source note</th><td class="figure-notes">Source: synthetic teaching data.</td></tr>
             </tbody>
           </table>
         </section>
@@ -144,7 +144,7 @@
           <h2 id="scales-title">Scales and comparisons</h2>
           <ul>
             <li>Start bars at zero. If the differences are small and a zero baseline hides them, use position in a dot plot or plot the deviations from a named baseline.</li>
-            <li>Use horizontal bars for long category labels. Keep time and other naturally ordered categories in their meaningful order.</li>
+            <li>Use horizontal bars for long category labels. Call horizontal bars “bars” and vertical bars “columns.” Keep time and other naturally ordered categories in their meaningful order.</li>
             <li>Keep scales consistent across panels intended for comparison. Mark missing intervals in a time series rather than treating them as zero or drawing a continuous line through them.</li>
             <li>Use rates for comparisons across different populations when the question calls for them. Show the denominator; a large rate calculated from a small base can be unstable.</li>
             <li>Before plotting, verify what a row represents, what was counted and which units were used. A report of an event and the event itself are different measures.</li>
@@ -157,6 +157,7 @@
             <li>Describe the chart’s main comparison and any important exception in text. Keep the description short and give the data table its own label.</li>
             <li>Check text and meaningful marks for contrast on the actual background. Check the figure in grayscale and at phone width. If a distinction vanishes, add position, shape, pattern or a direct label.</li>
             <li>Keep interactions keyboard reachable and preserve reading order. Give narrowed views their own label placement rather than shrinking dense desktop text.</li>
+            <li>Index thumbnails may hide their text when they only show a chart’s form. Say so on the page and link each thumbnail to the full entry, which carries the labels and values.</li>
           </ul>
         </section>
         <section class="guide-section" id="references" aria-labelledby="references-title">
