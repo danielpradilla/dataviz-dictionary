@@ -4,18 +4,19 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces and ink (house style, warm paper) */
+  /* Surfaces and ink: danielpradilla-app-style tokens */
   --page: #fffdf9;
-  --paper-soft: #f5f2ec;
+  --paper: #fffdf9;
+  --paper-soft: #f7f7f5;
   --plate: #ffffff;
   --ink: #000000;
   --ink-soft: #28303d;
   --muted: #39414d;
-  --secondary: #6b6b6b;
+  --secondary: #6d6d6d;
   --rule: #d1d1d1;
-  --rule-soft: #e7e4de;
+  --rule-soft: #e5e5e5;
   --blue: #2f5f7f;
-  --blue-soft: #d9e5ea;
+  --blue-soft: #d1dfe4;
   --gray-blue: #abb8c3;
   --danger: #a12a2a;
 
@@ -53,7 +54,7 @@
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.5rem;
+  --text-xl: 1.4rem;
   --text-display: clamp(1.9rem, 4vw, 3rem);
   --measure: 65ch;
 
@@ -129,7 +130,7 @@ h2 {
 
 h3 {
   font-size: var(--text-md);
-  font-weight: 400;
+  font-weight: 300;
 }
 
 p,
@@ -144,6 +145,12 @@ li,
 dd {
   color: var(--muted);
   text-wrap: pretty;
+}
+
+p,
+li {
+  font-size: 0.93rem;
+  line-height: 1.58;
 }
 
 a {

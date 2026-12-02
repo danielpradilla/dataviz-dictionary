@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { categories, entries } from '../site/catalog.mjs';
 import { draw } from '../site/charts.mjs';
 import { searchEntries, relatedEntries } from '../site/dictionary.mjs';
@@ -43,4 +44,14 @@ test('related ids resolve to real entries', () => {
   for (const entry of entries) {
     assert.equal(relatedEntries(entry).length, entry.related.length, `${entry.id}: related ids`);
   }
+});
+
+test('the landing page links to one chart in every question group', async () => {
+  const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  const groups = Array.from(html.matchAll(/href="\.\/dictionary\.html#chart-([a-z0-9-]+)"/g), ([, id]) => {
+    const entry = entries.find((candidate) => candidate.id === id);
+    assert.ok(entry, `landing link points to an unknown chart: ${id}`);
+    return entry.category;
+  });
+  assert.deepEqual(groups.sort(), [...categoryIds].sort());
 });

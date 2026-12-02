@@ -1,5 +1,6 @@
 /* Dataviz Dictionary layout and components. Colours come from theme.css only.
-   Breakpoints: 56rem phone/desktop split (same query as dictionary.mjs), 1280px wide article. */
+   Breakpoints: 600px site bar (house GUIDE), 56rem phone/desktop reader split (same query as dictionary.mjs),
+   1280px wide article. */
 
 /* Shell */
 .shell {
@@ -23,88 +24,340 @@
   transform: none;
 }
 
-.site-header {
-  border-bottom: 1px solid var(--rule);
-}
-
-.site-header > .shell {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: var(--space-5);
-  min-height: 56px;
-}
-
-.site-brand {
-  align-self: center;
-  color: var(--ink);
-  font-weight: 400;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.site-nav {
-  display: flex;
-  gap: var(--space-5);
-}
-
-/* Bare words; the current page gets a 2px blue underline sitting on the header hairline */
-.site-nav a {
+/* Site bar, project header and footer: danielpradilla-app-style GUIDE, "Header And Footer Navigation" */
+.dp-navbar {
+  height: 53px;
   display: flex;
   align-items: center;
-  margin-bottom: -1px;
-  color: var(--muted);
-  border-bottom: 2px solid transparent;
-  font-size: 0.92rem;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.dp-navbar-brand {
+  color: var(--ink);
+  font-weight: 400;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.site-nav a:hover {
-  color: var(--ink);
+.dp-navbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
 }
 
-.site-nav a[aria-current="page"] {
-  color: var(--ink);
+.dp-navbar nav a,
+.dp-footer nav a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.dp-navbar nav a:hover,
+.dp-footer nav a:hover {
+  border-bottom-color: currentColor;
+}
+
+.dp-navbar nav a[aria-current="page"] {
   border-bottom-color: var(--blue);
 }
 
-.page-intro {
-  padding-block: var(--space-6) var(--space-5);
+.dp-navbar-menu {
+  display: none;
 }
 
-.page-intro p {
-  max-width: 52ch;
-  margin: var(--space-3) 0 0;
-  font-size: 0.95rem;
-}
-
-@media (width >= 56rem) {
-  .page-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-    align-items: end;
-    column-gap: var(--space-7);
+@media (max-width: 600px) {
+  .dp-navbar .dp-navbar-links {
+    display: none;
   }
 
-  .page-intro p {
-    margin: 0;
+  .dp-navbar-brand,
+  .dp-navbar-menu {
+    transform: translateY(-5px);
+  }
+
+  .dp-navbar-menu {
+    position: relative;
+    display: block;
+  }
+
+  /* Reset the theme's chevron disclosure: this summary is a square hamburger */
+  .dp-navbar-menu summary {
+    width: 36px;
+    height: 32px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid var(--rule);
+    font-size: 1rem;
+  }
+
+  .dp-navbar-menu summary::before {
+    content: none;
+  }
+
+  .dp-navbar-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dp-navbar-menu nav {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 160px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
+}
+
+.dp-project-header {
+  padding: 14px 0 18px;
+}
+
+.dp-project-header h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.dp-project-header p {
+  margin: 4px 0 0;
+  color: var(--secondary);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 620px) {
+  .dp-project-header h1 {
+    font-size: 1.7rem;
   }
 }
 
 .site-footer {
-  margin-top: var(--space-7);
-  border-top: 1px solid var(--rule);
+  margin-block: var(--space-7) var(--space-4);
 }
 
-.site-footer > .shell {
+.dp-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
-  padding-block: var(--space-4) var(--space-6);
+  gap: 10px 16px;
+  padding: 10px 0;
   color: var(--secondary);
+  border-top: 1px solid var(--rule);
   font-size: 0.8rem;
+}
+
+.dp-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Link buttons: ink outline that inverts on hover; primary is solid ink */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 14px;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--ink);
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn:hover {
+  color: var(--page);
+  background: var(--ink);
+}
+
+.btn-primary {
+  color: var(--page);
+  background: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+/* Landing: one real chart per question group, drawn from the entry's own dataset */
+.landing-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.landing-bar p {
+  max-width: 58ch;
+  margin: 0;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Tiles share 1px hairlines (the grid gap shows the rule colour); ink rule on top */
+.question-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-top-color: var(--ink);
+}
+
+@media (width >= 36rem) {
+  .question-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 60rem) {
+  .question-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.question-grid > li {
+  display: flex;
+}
+
+.question {
+  --surface: var(--page);
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "group" "glyph" "text" "chart";
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.question:hover {
+  --surface: var(--paper-soft);
+  color: var(--ink);
+}
+
+.question:focus-visible {
+  outline-offset: -2px;
+}
+
+.question-group {
+  grid-area: group;
+  color: var(--secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.question .glyph {
+  grid-area: glyph;
+  max-width: 16rem;
+  margin-block: var(--space-4) var(--space-5);
+  aspect-ratio: 160 / 100;
+}
+
+.question-text {
+  grid-area: text;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.question-chart {
+  grid-area: chart;
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--gray-blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.question:hover .question-chart {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Glyph marks: rules stay 1px and lines 2.5px at any tile width */
+.glyph path {
+  vector-effect: non-scaling-stroke;
+}
+
+.glyph-line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glyph-cells rect {
+  stroke: var(--surface);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Phone: glyph beside the question so all six fit in a short scroll */
+@media (width < 36rem) {
+  .question {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "glyph group"
+      "glyph text"
+      "glyph chart";
+    column-gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .question .glyph {
+    align-self: start;
+    margin: 2px 0 0;
+  }
+
+  .question-text {
+    margin-top: var(--space-1);
+    font-size: 1rem;
+  }
+
+  .question-chart {
+    margin-top: var(--space-2);
+  }
 }
 
 /* Reader: index on the left, article on the right. Ink rule above the working strip. */
@@ -382,6 +635,7 @@
 .figure-notes p {
   margin: 0 0 var(--space-1);
   color: inherit;
+  font: inherit;
 }
 
 .figure-notes p:last-child {
@@ -405,7 +659,7 @@
   color: var(--ink);
   border-top: 1px solid var(--rule);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .entry-rules dt:first-child {
@@ -514,6 +768,7 @@
 .entry-source p {
   margin: 0;
   color: inherit;
+  font: inherit;
 }
 
 /* Wide screens: chart on the left, usage rules in a column beside it */

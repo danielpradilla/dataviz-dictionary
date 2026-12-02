@@ -8,22 +8,36 @@
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./site.css">
 </head>
-<body class="site">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell">
-      <a class="site-brand" href="https://www.danielpradilla.info/">Daniel Pradilla</a>
-      <nav class="site-nav" aria-label="Project">
-        <a href="./">Dictionary</a>
+
+  <header class="dp-navbar shell">
+    <a class="dp-navbar-brand" href="/projects/">Daniel Pradilla</a>
+    <nav class="dp-navbar-links" aria-label="Site and project navigation">
+      <a href="./">Overview</a>
+      <a href="./dictionary.html">Dictionary</a>
+      <a href="./style-guide.html" aria-current="page">Style guide</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/danielpradilla/dataviz-dictionary">GitHub</a>
+    </nav>
+    <details class="dp-navbar-menu">
+      <summary aria-label="Menu">&#9776;</summary>
+      <nav aria-label="Site and project navigation menu">
+        <a href="./">Overview</a>
+        <a href="./dictionary.html">Dictionary</a>
         <a href="./style-guide.html" aria-current="page">Style guide</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/danielpradilla/dataviz-dictionary">GitHub</a>
       </nav>
-    </div>
+    </details>
   </header>
-  <main class="shell" id="main">
-    <div class="page-intro">
-      <h1>Dataviz style guide</h1>
-      <p>How to title, label and color charts so readers can understand them without the surrounding report.</p>
-    </div>
+
+  <div class="dp-project-header shell">
+    <h1>Dataviz style guide</h1>
+    <p>How to title, label and color charts that read without the surrounding report.</p>
+  </div>
+
+  <main class="shell" id="main" tabindex="-1">
     <div class="guide-layout">
       <aside class="guide-nav">
         <nav aria-label="Style guide contents">
@@ -152,7 +166,16 @@
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="shell"><span>Dataviz Dictionary by <a href="https://www.danielpradilla.info/">Daniel Pradilla</a></span><a href="https://github.com/danielpradilla/dataviz-dictionary">Source on GitHub</a></div></footer>
+  <footer class="site-footer shell">
+    <div class="dp-footer">
+      <span>&copy; 2026 Daniel Pradilla</span>
+      <nav aria-label="Footer navigation">
+        <a href="/projects/">Projects</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/danielpradilla/dataviz-dictionary">GitHub</a>
+      </nav>
+    </div>
+  </footer>
   <script>
     for (const swatch of document.querySelectorAll('.swatch')) {
       const color = getComputedStyle(swatch.firstElementChild).backgroundColor;
