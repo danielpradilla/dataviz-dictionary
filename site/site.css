@@ -669,6 +669,46 @@
   border-bottom: 1px solid var(--ink);
 }
 
+
+/* Bivariate legend specimen */
+.bivar {
+  max-width: 22rem;
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.bivar-grid {
+  display: grid;
+  grid-template-columns: max-content 12rem;
+  grid-template-rows: auto auto;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.bivar-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+}
+
+.bivar-cells i {
+  display: block;
+}
+
+.bivar-axis {
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+.bivar-axis-y {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.bivar-axis-x {
+  grid-column: 2;
+}
+
 .entry-source {
   color: var(--secondary);
   font-size: 0.8rem;

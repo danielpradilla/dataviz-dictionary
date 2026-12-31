@@ -47,6 +47,23 @@
   --chart-positive: #2f5f7f;
   --chart-negative: #b04a2f;
 
+  /* Maps: quiet ground, neutral marks, direction colors reuse --chart-positive/--chart-negative */
+  --map-ground: #edeeeb;
+  --map-border: #a8aba7;
+  --map-marker: rgba(109, 109, 109, 0.45);
+  --map-edge: #fffdf9;
+  --map-inbound: #c2413f;
+  --map-outbound: #2f5f7f;
+  /* Snow depth ramp (Alps snow), light to deep, drawn at 0.7 alpha over the basemap */
+  --map-seq-1: #e7eef0; --map-seq-2: #a8cbdc; --map-seq-3: #72a9c6; --map-seq-4: #397da6; --map-seq-5: #175276;
+  /* Marker accents (Hicdomo map markers) */
+  --map-accent-1: #e4002b; --map-accent-2: #111111; --map-accent-3: #1f5fbf; --map-accent-4: #0f7a55; --map-accent-5: #e07a00; --map-accent-6: #6b3fa0;
+  /* Bivariate 4x4: rows run wet (top) to dry (bottom), columns cold (left) to warm (right) */
+  --bivar-1-1: #3a9dbf; --bivar-1-2: #2a7d82; --bivar-1-3: #1e6050; --bivar-1-4: #164427;
+  --bivar-2-1: #7ab5c8; --bivar-2-2: #6d9490; --bivar-2-3: #5e7a62; --bivar-2-4: #4a5a30;
+  --bivar-3-1: #b0cdd6; --bivar-3-2: #a8b5aa; --bivar-3-3: #9e9278; --bivar-3-4: #9a6e3a;
+  --bivar-4-1: #d8d0c8; --bivar-4-2: #dbbfa4; --bivar-4-3: #dc9e72; --bivar-4-4: #dd6a2b;
+
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;

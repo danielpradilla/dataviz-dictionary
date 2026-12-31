@@ -1,5 +1,6 @@
 import { draw as drawHierarchy } from "./charts-hierarchy.mjs";
 import { draw as drawTime } from "./charts-time.mjs";
+import { draw as drawMaps } from "./charts-maps.mjs";
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ESCAPES[character]);
@@ -851,6 +852,8 @@ const hierarchyIds = new Set([
 
 const timeIds = new Set(["bump-rank", "horizon-branches", "ridgeline-hours", "bullet-target"]);
 
+const mapIds = new Set(["choropleth-europe", "bivariate-europe", "proportional-symbol-uk", "flow-map-uk", "dorling-cartogram-europe"]);
+
 export function draw(entry) {
   switch (entry.id) {
     case "bar-horizontal":
@@ -888,6 +891,7 @@ export function draw(entry) {
     default:
       if (hierarchyIds.has(entry.id)) return drawHierarchy(entry);
       if (timeIds.has(entry.id)) return drawTime(entry);
+      if (mapIds.has(entry.id)) return drawMaps(entry);
       return `<p>No illustration for ${esc(entry.id)}.</p>`;
   }
 }

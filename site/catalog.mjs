@@ -33,6 +33,11 @@ export const categories = [
     id: "deviation",
     label: "Deviation",
     question: "Which values differ from a reference and by how much?"
+  },
+  {
+    id: "map",
+    label: "Geography",
+    question: "Where is it, and how does it vary across places?"
   }
 ];
 
@@ -719,5 +724,6 @@ const baseEntries = [
 
 import { entries as hierarchyEntries } from "./catalog-hierarchy.mjs";
 import { entries as timeEntries } from "./catalog-time.mjs";
+import { entries as mapEntries } from "./catalog-maps.mjs";
 
-export const entries = [...baseEntries, ...hierarchyEntries, ...timeEntries];
+export const entries = [...baseEntries, ...hierarchyEntries, ...timeEntries, ...mapEntries];
